@@ -1,5 +1,5 @@
 # Targets: engine (default, lean) and research
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 RUN python -m venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /src
@@ -14,7 +14,7 @@ RUN pip install --no-compile --index-url https://download.pytorch.org/whl/cpu to
  && pip install --no-compile -r requirements/research.txt
 
 # No auth: restrict access with a NetworkPolicy
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
  && rm -rf /var/lib/apt/lists/*
 ARG OPENDISPATCH_ENGINE=assignment
